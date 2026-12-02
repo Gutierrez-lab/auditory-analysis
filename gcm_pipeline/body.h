@@ -1,4 +1,5 @@
 #define Inf_Sma 1e-18
+#define REFINE_TOL 1e-12  /* relative tolerance for the refine step in RG (rg.c) */
 
 struct graph
 {

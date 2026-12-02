@@ -47,6 +47,8 @@ Before running the clustering process, you need to compile the GCM code to gener
 
 ### Note:
 
+- `rg.c` in this folder has a local fix that the upstream GCM code does not have. The refine step in `RG()` used an absolute tolerance (`Inf_Sma = 1e-18`) on an unnormalized Q, so floating-point roundoff could make a node flip between two modules forever and `a.out` would hang. It now uses `REFINE_TOL * G.n` (defined in `body.h`). Recompile `a.out` from these sources. On macOS, Apple's `gcc` is clang and has no OpenMP; use Homebrew GCC (e.g. `gcc-14 main.c help.c rg.c -fopenmp -lm`).
+- Input edge lists must have **no header row**. `gcm_script.py` does not skip headers, so a `source,target,weight` line becomes two extra nodes and a non-numeric weight, which also makes `a.out` hang.
 - The `a.out` binary is used by the script during the clustering process, so ensure it is correctly compiled and accessible in the same folder.
 
 ## Usage
