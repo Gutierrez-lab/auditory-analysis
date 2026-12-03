@@ -391,7 +391,10 @@ struct part RG(struct graph G, int ke, unsigned int *seed)
 					}
 	
 			}
-			if (dQmax>Inf_Sma)
+			/* Q here is unnormalized (scale ~2*G.n), so an absolute 1e-18 tolerance
+			   lets floating-point roundoff (~1e-15) count as a gain and a node can flip
+			   between two modules forever. Use a tolerance relative to total weight. */
+			if (dQmax>REFINE_TOL*G.n)
 			{
 				ans.Q+=dQmax;
 

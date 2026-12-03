@@ -1,0 +1,5 @@
+graph,nodes,edges,components,modules,Q (RenEEL),Q (NetworkX)
+1. full auditory network,861,7861,3,10,0.531187,0.531187
+2. JOs only,112,85,33,33,0.887309,0.887309
+"3. JOs + partners, edges from JOs",1193,7262,1,10,0.649459,0.649459
+"4. JOs + partners, all edges",1193,26267,1,6,0.408394,0.408394
